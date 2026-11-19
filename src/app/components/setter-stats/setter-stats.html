@@ -104,6 +104,15 @@
       </div>
     </div>
 
+    <!-- Played-games-only notice -->
+    <p class="played-note">
+      All statistics only count games I actually played.
+      <ng-container *ngIf="(bundle()?.gamesNotPlayed ?? 0) > 0">
+        {{ bundle()?.gamesNotPlayed }} game{{ bundle()?.gamesNotPlayed === 1 ? '' : 's' }} where I did not play
+        (for example due to injury) {{ bundle()?.gamesNotPlayed === 1 ? 'is' : 'are' }} excluded.
+      </ng-container>
+    </p>
+
     <!-- Headline Metric Tiles -->
     <div class="stat-tiles" aria-live="polite">
       <div class="stat-tile" *ngFor="let tile of statTiles">

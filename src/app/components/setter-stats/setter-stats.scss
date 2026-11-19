@@ -93,6 +93,12 @@
   border-left: 1px solid var(--border);
 }
 
+.played-note {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
 /* ── Headline metric tiles ──────────────────────────────────────────────── */
 .stat-tiles {
   display: grid;

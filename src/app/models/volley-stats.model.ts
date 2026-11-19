@@ -30,6 +30,8 @@ export interface GameRow {
   readonly notes: string | null;
   readonly season_id: string | null;
   readonly created_at: string | null;
+  /** False when I was on the roster but did not play (e.g. injured). */
+  readonly played: boolean | null;
 }
 
 /**
@@ -300,6 +302,8 @@ export interface SeasonComparison {
  */
 export interface VolleyStatsBundle {
   readonly career: VolleyStats;
+  /** Number of games excluded from all statistics because I did not play. */
+  readonly gamesNotPlayed: number;
   readonly seasons: readonly SeasonSummary[];
   readonly comparison: SeasonComparison;
 }

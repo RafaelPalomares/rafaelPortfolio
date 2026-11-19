@@ -527,7 +527,10 @@ export class SetterStatsComponent implements OnInit, AfterViewInit, OnDestroy {
    * section scrolls into view.
    */
   private observeVisibility(): void {
-    const element = this.rootRef().nativeElement;
+    // Observe the compact tile row, not the whole (very tall) section: a
+    // 30% visibility threshold on the full section is never reached.
+    const root = this.rootRef().nativeElement;
+    const element = root.querySelector<HTMLElement>('.stat-tiles') ?? root;
 
     if (typeof IntersectionObserver === 'undefined') {
       this.hasAnimated = true;
@@ -545,7 +548,7 @@ export class SetterStatsComponent implements OnInit, AfterViewInit, OnDestroy {
           }
         }
       },
-      { threshold: 0.3 },
+      { threshold: 0.2 },
     );
 
     this.intersectionObserver.observe(element);

@@ -117,6 +117,7 @@ const EMPTY_STATS: VolleyStats = {
  */
 const EMPTY_BUNDLE: VolleyStatsBundle = {
   career: EMPTY_STATS,
+  gamesNotPlayed: 0,
   seasons: [],
   comparison: { current: null, previous: null },
 };
@@ -157,7 +158,7 @@ export class VolleyStatsService {
 
     const gamesResponse = await client
       .from('games')
-      .select('id, title, opponent, date, my_score, opponent_score, notes, season_id, created_at')
+      .select('id, title, opponent, date, my_score, opponent_score, notes, season_id, created_at, played')
       .order('date', { ascending: false });
 
     if (gamesResponse.error != null) {
@@ -185,16 +186,24 @@ export class VolleyStatsService {
       .from('set_results')
       .select('id, game_id, team_id, set_number, my_score, opponent_score, created_at');
 
-    const games = (gamesResponse.data ?? []) as readonly GameRow[];
-    const points = (pointsResponse.data ?? []) as readonly PointRow[];
+    const allGames = (gamesResponse.data ?? []) as readonly GameRow[];
+    const allPoints = (pointsResponse.data ?? []) as readonly PointRow[];
     const seasons =
       seasonsResponse.error != null ? [] : ((seasonsResponse.data ?? []) as readonly SeasonRow[]);
-    const setResults =
+    const allSetResults =
       setResultsResponse.error != null
         ? []
         : ((setResultsResponse.data ?? []) as readonly SetResultRow[]);
 
-    return this.buildBundle(games, points, seasons, setResults);
+    // Only games I actually played count. Points and set results that belong
+    // to a game I did not play are dropped as well.
+    const games = allGames.filter((game) => game.played !== false);
+    const playedGameIds = new Set(games.map((game) => game.id));
+    const points = allPoints.filter((point) => playedGameIds.has(point.game_id));
+    const setResults = allSetResults.filter((setResult) => playedGameIds.has(setResult.game_id));
+    const gamesNotPlayed = allGames.length - games.length;
+
+    return { ...this.buildBundle(games, points, seasons, setResults), gamesNotPlayed };
   }
 
   /**
@@ -232,6 +241,7 @@ export class VolleyStatsService {
 
     return {
       career,
+      gamesNotPlayed: 0,
       seasons: seasonSummaries,
       comparison,
     };
