@@ -44,7 +44,7 @@ export class LockerComponent {
       title: 'The NLA Setter Standard',
       primaryColor: '#0f172a',
       accentColor: '#f59e0b',
-      role: 'Ezequiel Vázquez · 183 cm (6 ft) Height Twin',
+      role: 'Ezequiel Vázquez',
       team: '4. LIGA · MÜNCHENBUCHSEE',
       isCurrent: true,
       statusLabel: 'Currently Active',
@@ -70,40 +70,7 @@ export class LockerComponent {
       story:
         'Micah Christenson redefined setter play with his lightning hand speed, deceptive jump sets from deep court, and flawless tempo control. Wearing #11 for the Münchenbuchsee U20 team is a constant pursuit of that standard: setting with butter hands, staying composed under pressure, and elevating every single hitter around you.',
     },
-    {
-      number: '5',
-      name: 'PALOMARES',
-      badge: 'Not Currently Active',
-      colorScheme: 'charcoal-violet',
-      title: 'The Developmental Foundation',
-      primaryColor: '#18181b',
-      accentColor: '#a855f7',
-      role: 'Former Shirt Number',
-      team: 'ARCHIVED IN LOCKER',
-      isCurrent: false,
-      statusLabel: 'Not Currently Active',
-      reason:
-        'An early developmental number worn during my first competitive seasons learning the setter position. Kept in the locker as a reminder of where my volleyball journey began.',
-      story:
-        'I wore #5 when I first transitioned into becoming a competitive setter. It was the jersey on my back during long training blocks of learning hand positioning, reading the net, and understanding how to connect with the five teammates on the floor. While not currently in active rotation, it holds the foundation of my setting craft.',
-    },
-    {
-      number: '9',
-      name: 'PALOMARES',
-      badge: 'Not Currently Active',
-      colorScheme: 'stealth-cyan',
-      title: 'The High-Tempo Tournament Kit',
-      primaryColor: '#090d16',
-      accentColor: '#06b6d4',
-      role: 'Former Tournament Number',
-      team: 'ARCHIVED IN LOCKER',
-      isCurrent: false,
-      statusLabel: 'Not Currently Active',
-      reason:
-        'Worn as an alternate tournament jersey during high-pressure weekend cup runs when needing an aggressive change of pace. Currently resting in the locker.',
-      story:
-        'Number 9 was the shirt I pulled on for intense tournament matches when our offense needed a rapid, fearless shift in momentum. It stood for high-risk, high-reward volleyball: aggressive setter dumps, quick shoots, and relentless tempo. Even though it is archived for now, it represents playing with zero hesitation.',
-    },
+    
   ];
 
   selectedJersey = signal<Jersey>(this.jerseys[0]);

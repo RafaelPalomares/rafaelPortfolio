@@ -205,16 +205,18 @@ const portfolioData: PortfolioData = {
       imageUrl: 'satorugojo.jpeg',
       copyright: '© Gege Akutami / Shueisha · Image via Steam',
     },
-    {
-      name: 'Jax',
-      media: 'The Amazing Digital Circus',
-      mediaType: 'Series',
-      voiceActor: 'Alex Rochon',
-      reason:
-        "Jax is interesting because he's completely unpredictable. I like that he doesn't just follow the script; he's a reminder to keep things lighthearted and to value a bit of individuality in a world that often feels too structured.",
-      imageUrl: 'jax.webp',
-      copyright: '© Gooseworx / GLITCH Productions · Image via Reddit',
-    },
+    
+{
+  name: 'Seijuro Akashi',
+  media: 'Kuroko no Basket',
+  mediaType: 'Anime',
+  voiceActor: 'Hiroshi Kamiya',
+  reason:
+    "Akashi inspires me through his absolute confidence, strategic brilliance, and unwavering determination to win. His ability to read the game, anticipate his opponents, and stay in control reflects the mindset of a true leader. He represents the belief that victory is not something to hope for, but something to command.",
+  imageUrl: 'akashi.webp',
+  copyright: '© Tadatoshi Fujimaki / Kuroko no Basket Production Committee',
+},
+
   ],
 
   favAnimal: {
