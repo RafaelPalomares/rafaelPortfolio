@@ -30,8 +30,6 @@ export interface GameRow {
   readonly notes: string | null;
   readonly season_id: string | null;
   readonly created_at: string | null;
-  /** False when I was on the roster but did not play (e.g. injured). */
-  readonly played: boolean | null;
 }
 
 /**

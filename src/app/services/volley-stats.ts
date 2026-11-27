@@ -158,7 +158,7 @@ export class VolleyStatsService {
 
     const gamesResponse = await client
       .from('games')
-      .select('id, title, opponent, date, my_score, opponent_score, notes, season_id, created_at, played')
+      .select('id, title, opponent, date, my_score, opponent_score, notes, season_id, created_at')
       .order('date', { ascending: false });
 
     if (gamesResponse.error != null) {
@@ -195,9 +195,11 @@ export class VolleyStatsService {
         ? []
         : ((setResultsResponse.data ?? []) as readonly SetResultRow[]);
 
-    // Only games I actually played count. Points and set results that belong
-    // to a game I did not play are dropped as well.
-    const games = allGames.filter((game) => game.played !== false);
+    // Only games I actually played count. A game counts as played if it has
+    // at least one logged point. Points and set results that belong to a game
+    // I did not play are dropped as well.
+    const gameIdsWithPoints = new Set(allPoints.map((point) => point.game_id));
+    const games = allGames.filter((game) => gameIdsWithPoints.has(game.id));
     const playedGameIds = new Set(games.map((game) => game.id));
     const points = allPoints.filter((point) => playedGameIds.has(point.game_id));
     const setResults = allSetResults.filter((setResult) => playedGameIds.has(setResult.game_id));
