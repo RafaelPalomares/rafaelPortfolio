@@ -334,8 +334,8 @@ export class VolleyStatsService {
       recentForm: this.buildRecentForm(results),
       bestWin: highlights.bestWin,
       closestGame: highlights.closestGame,
-      setBalance: this.buildSetBalance(setResults),
-      setNumberPerformance: this.buildSetNumberPerformance(setResults),
+      setBalance: this.buildSetBalance(points, setResults),
+      setNumberPerformance: this.buildSetNumberPerformance(points, setResults),
       pointInvolvement: this.buildPointInvolvement(points, setResults),
       opponentRecords: this.buildOpponentRecords(games),
       trend: this.buildTrend(games, points),
@@ -527,10 +527,22 @@ export class VolleyStatsService {
    * ratio, and the average points scored per set. Tied set scores count as
    * played but neither won nor lost. Returns a clean zero-state when no set
    * results have been backfilled yet.
+   *
+   * A set only counts if I actually played in it, determined by having at least
+   * one logged point in that set for the same game.
+   * @param points The visible point rows (used to determine which sets I played)
    * @param setResults The visible set-result rows
    * @returns The aggregated set balance
    */
-  private buildSetBalance(setResults: readonly SetResultRow[]): SetBalance {
+  private buildSetBalance(
+    points: readonly PointRow[],
+    setResults: readonly SetResultRow[],
+  ): SetBalance {
+    // Build a set of (game_id, set_number) pairs I actually played in
+    const playedSets = new Set(
+      points.map((point) => `${point.game_id}:${point.set_number}`),
+    );
+
     let setsWon = 0;
     let setsLost = 0;
     let setsPlayed = 0;
@@ -538,6 +550,10 @@ export class VolleyStatsService {
 
     for (const setResult of setResults) {
       if (!Number.isInteger(setResult.set_number) || setResult.set_number <= 0) {
+        continue;
+      }
+      // Only count sets I actually played in
+      if (!playedSets.has(`${setResult.game_id}:${setResult.set_number}`)) {
         continue;
       }
       setsPlayed += 1;
@@ -568,16 +584,30 @@ export class VolleyStatsService {
    * and win rate for each, giving an honest "performance by set number" view
    * (first set versus fifth-set tiebreak, and so on). Rows with a non-positive
    * set number are ignored.
+   *
+   * A set only counts if I actually played in it, determined by having at least
+   * one logged point in that set for the same game.
+   * @param points The visible point rows (used to determine which sets I played)
    * @param setResults The visible set-result rows
    * @returns The per-set-number performance, ascending by set number
    */
   private buildSetNumberPerformance(
+    points: readonly PointRow[],
     setResults: readonly SetResultRow[],
   ): readonly SetNumberPerformance[] {
+    // Build a set of (game_id, set_number) pairs I actually played in
+    const playedSets = new Set(
+      points.map((point) => `${point.game_id}:${point.set_number}`),
+    );
+
     const perSetNumber = new Map<number, { setsWon: number; setsLost: number; setsPlayed: number }>();
 
     for (const setResult of setResults) {
       if (!Number.isInteger(setResult.set_number) || setResult.set_number <= 0) {
+        continue;
+      }
+      // Only count sets I actually played in
+      if (!playedSets.has(`${setResult.game_id}:${setResult.set_number}`)) {
         continue;
       }
       const entry =
